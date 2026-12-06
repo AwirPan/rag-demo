@@ -2,9 +2,11 @@ from dotenv import load_dotenv
 import os
 import requests
 load_dotenv()
-my_deepseek_api_key=os.getenv("DEEPSEEK_API_KEY")
-my_deepseek_api_key_address="https://api.deepseek.com/chat/completions"
-mydic={"Authorization": "Bearer " + my_deepseek_api_key}
-mydalog=[{"role": "user", "content": "你好,你是什么模型"}]
-myrequest={"model": "deepseek-flash", "messages": mydalog}
-request1=requests.post(my_deepseek_api_key_address, headers=mydic, json=myrequest)
+api_key=os.getenv("DEEPSEEK_API_KEY")
+api_url="https://api.deepseek.com/chat/completions"
+headers={"Authorization": "Bearer " + api_key}
+messages=[{"role": "user", "content": "你好,你是什么模型"}]
+payload={"model": "deepseek-flash", "messages": messages}
+response=requests.post(api_url, headers=headers, json=payload)
+print(response.status_code)
+print(response.json()["choices"][0]["message"]["content"])

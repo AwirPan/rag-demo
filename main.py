@@ -5,9 +5,23 @@ load_dotenv()
 api_key=os.getenv("DEEPSEEK_API_KEY")
 api_url="https://api.deepseek.com/chat/completions"
 headers={"Authorization": "Bearer " + api_key}
-context="内部项目代号 蓝隼-7，负责人 周砚，立项日期 2027 年 3 月 14 日，验收编号 YS-8842。"
+context=open("knowledge.txt", encoding="utf-8").read()
 messages=[{"role": "user", "content": context+" 内部项目代号是什么?谁是负责人"}]
 payload={"model": "deepseek-flash", "messages": messages}
 response=requests.post(api_url, headers=headers, json=payload)
 print(response.status_code)
-print(response.json()["choices"][0]["message"]["content"])
+answer=response.json()["choices"][0]["message"]["content"]
+print(answer)
+messages.append({"role": "assistant", "content": answer})
+messages.append({"role": "user", "content": "立项日期和验收编号分别是什么？"})
+response=requests.post(api_url,headers=headers,json=payload)
+print(response.status_code)
+answer=response.json()["choices"][0]["message"]["content"]
+print(answer)
+messages.append({"role": "assistant", "content": answer})
+messages.append({"role": "user", "content": "你上一轮说的验收编号是什么？"})
+response=requests.post(api_url,headers=headers,json=payload)
+print(response.status_code)
+answer=response.json()["choices"][0]["message"]["content"]
+print(answer)
+messages.append({"role": "assistant", "content": answer})

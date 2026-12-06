@@ -25,3 +25,4 @@ print(response.status_code)
 answer=response.json()["choices"][0]["message"]["content"]
 print(answer)
 messages.append({"role": "assistant", "content": answer})
+print(len(messages))
